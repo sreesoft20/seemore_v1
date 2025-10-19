@@ -1,0 +1,33 @@
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [OR]
+RewriteCond %{HTTP_HOST} ^seemore\.in [NC]
+RewriteRule ^ https://www.seemore.in%{REQUEST_URI} [R=301,L,NE]
+#RewriteCond %{THE_REQUEST} ^[A-Z]+\ /index\.php(/[^\ ]*)?\ HTTP/ 
+#RewriteRule ^(.*)$ index.php/$1 [L,QSA]
+#RewriteRule ^index\.php(/(.*))?$ seemore.in/$2 [R=301,L]
+#RewriteRule ^index\.php(/(.*))?$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php/$1 [L]
+#RewriteRule ^(.*)$  index.php/$1 [NC,L,QSA]
+
+
+
+#RewriteEngine on
+#RewriteCond $1 !^(index\.php|resources|robots\.txt)
+#RewriteCond %{REQUEST_FILENAME} !-f
+#RewriteCond %{REQUEST_FILENAME} !-d
+#RewriteRule ^(.*)$ index.php/$1 [L,QSA] 
+#Options All
+
+
+php_value upload_max_filesize 4096M
+php_value post_max_size 4096M
+php_value memory_limit 4096M
+php_value max_execution_time 6000
+php_value max_input_time 6000
+
+
+
+
